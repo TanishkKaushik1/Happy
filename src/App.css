@@ -1,0 +1,247 @@
+@import "tailwindcss";
+
+/* Unique animated paw prints for landing page */
+.animated-paw {
+  font-size: 2.2rem;
+  color: #ff69b4;
+  letter-spacing: 0.5em;
+  cursor: pointer;
+  user-select: none;
+  animation: paw-bounce 1.8s infinite cubic-bezier(.68,-0.55,.27,1.55), paw-rotate 3.5s infinite linear, paw-color 2.5s infinite alternate;
+  will-change: transform, color;
+}
+
+
+@keyframes paw-bounce {
+  0%, 100% { transform: scale(1) translateY(0); }
+  20% { transform: scale(1.12, 0.92) translateY(-6px); }
+  40% { transform: scale(0.96, 1.08) translateY(2px); }
+  60% { transform: scale(1.08, 0.96) translateY(-4px); }
+  80% { transform: scale(0.98, 1.04) translateY(1px); }
+}
+
+@keyframes paw-rotate {
+  0% { rotate: 0deg; }
+  100% { rotate: 8deg; }
+}
+
+@keyframes paw-color {
+  0% { color: #ff69b4; }
+  50% { color: #f5c2e7; }
+  100% { color: #ffbde7; }
+}
+.balloon-animated {
+  position: fixed;
+  z-index: 0;
+  pointer-events: none;
+  filter: blur(0.5px) brightness(0.98);
+}
+.balloon {
+  width: 2.7em;
+  height: 3.8em;
+  background: #b5e8e0;
+  border-radius: 1.25em 1.25em 1.25em 1.25em / 1.75em 1.75em 1.25em 1.25em;
+  position: absolute;
+  opacity: 0.8;
+  animation: float 14s linear infinite;
+  box-shadow: 0 4px 16px #a6adc8aa;
+  transition: transform 0.2s;
+}
+.balloon.pink { background: #f5c2e7; }
+.balloon.blue { background: #8aadf4; }
+.balloon.green { background: #a6e3a1; }
+.balloon.yellow { background: #f9e2af; }
+.balloon.purple { background: #cba6f7; }
+.balloon:hover {
+  transform: scale(1.1) rotate(-8deg);
+  filter: brightness(1.1);
+}
+
+@keyframes float {
+  0% { bottom: -10vh; }
+  100% { bottom: 110vh; }
+}
+
+.cat-ears {
+  cursor: pointer;
+  transition: transform 0.3s cubic-bezier(.68,-0.55,.27,1.55);
+}
+.cat-ears:hover {
+  transform: rotate(-8deg) scale(1.08);
+  filter: drop-shadow(0 0 12px #f5c2e7);
+}
+
+.cat-ears.spinning {
+  animation: cat-spin 1.2s linear infinite;
+}
+@keyframes cat-spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.paw-prints {
+  transition: transform 0.2s;
+}
+.paw-prints:hover {
+  transform: scale(1.15) rotate(-10deg);
+  filter: drop-shadow(0 0 8px #f5c2e7);
+}
+
+.cute-btn {
+  background: #f5c2e7;
+  color: #1e1e28;
+  border: none;
+  border-radius: 8px;
+  padding: 0.75em 2em;
+  font-size: 1.1rem;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 0.5em;
+  box-shadow: 0 2px 8px #a6adc8aa;
+  transition: background 0.2s, transform 0.3s cubic-bezier(.68,-0.55,.27,1.55);
+  outline: none;
+}
+.cute-btn:hover {
+  background: #b5e8e0;
+  transform: scale(1.08) rotate(3deg);
+  filter: drop-shadow(0 0 8px #b5e8e0);
+}
+.cute-btn:active {
+  background: #cba6f7;
+  transform: scale(0.97);
+}
+
+body {
+  background: linear-gradient(135deg, #1e1e28 0%, #282a36 100%);
+  min-height: 100vh;
+  margin: 0;
+  font-family: 'Segoe UI', 'Roboto', 'Arial', sans-serif;
+}
+
+#root {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 2rem;
+  text-align: center;
+  background: rgba(30, 30, 40, 0.95);
+  border-radius: 24px;
+  box-shadow: 0 8px 32px 0 rgba(30, 30, 40, 0.37);
+  border: 2px solid #a6adc8;
+}
+
+
+.cat-logo {
+  height: 6em;
+  margin: 1.5em 0 0.5em 0;
+  filter: drop-shadow(0 0 2em #f5c2e7aa);
+  transition: filter 300ms;
+}
+.cat-logo:hover {
+  filter: drop-shadow(0 0 2em #b5e8e0);
+}
+
+@keyframes logo-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  a:nth-of-type(2) .logo {
+    animation: logo-spin infinite 20s linear;
+  }
+}
+
+
+.birthday-card {
+  background: rgba(49, 50, 68, 0.95);
+  border-radius: 18px;
+  padding: 2.5em 2em;
+  margin: 2em 0;
+  box-shadow: 0 4px 24px 0 #a6adc8aa;
+  border: 1.5px solid #f5c2e7;
+  position: relative;
+  z-index: 1;
+}
+.cat-ears .uwu-face {
+  font-family: 'Comic Sans MS', 'Comic Sans', cursive;
+  font-size: 2.2rem;
+  color: #f5c2e7;
+  letter-spacing: 0.1em;
+  display: inline-block;
+  margin-top: 0.2em;
+  text-shadow: 0 2px 8px #a6adc8, 0 0px 32px #f5c2e7aa;
+  transition: color 0.2s, font-size 0.2s;
+}
+
+
+.birthday-message {
+  color: #f5c2e7;
+  font-size: 2.5rem;
+  font-weight: bold;
+  margin-bottom: 0.5em;
+  text-shadow: 0 2px 8px #a6adc8, 0 0px 32px #f5c2e7aa;
+}
+
+.birthday-subtext {
+  color: #b5e8e0;
+  font-size: 1.2rem;
+  margin-bottom: 1.5em;
+}
+
+.confetti {
+  position: absolute;
+  width: 100vw;
+  height: 100vh;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.cat-ears {
+  position: relative;
+  display: inline-block;
+}
+.cat-ear {
+  position: absolute;
+  width: 2.5em;
+  height: 2.5em;
+  background: #f5c2e7;
+  border-radius: 50% 50% 0 0;
+  top: -2.2em;
+  z-index: 2;
+}
+.cat-ear.left {
+  left: -2em;
+  transform: rotate(-20deg);
+}
+.cat-ear.right {
+  right: -2em;
+  transform: rotate(20deg);
+}
+
+.balloon {
+  width: 2.5em;
+  height: 3.5em;
+  background: #b5e8e0;
+  border-radius: 1.25em 1.25em 1.25em 1.25em / 1.75em 1.75em 1.25em 1.25em;
+  position: absolute;
+  z-index: 1;
+  opacity: 0.8;
+  animation: float 6s ease-in-out infinite;
+}
+/* Balloon color classes only, no left/animation-delay here (handled inline) */
+.balloon.pink { background: #f5c2e7; }
+.balloon.blue { background: #8aadf4; }
+.balloon.green { background: #a6e3a1; }
+.balloon.yellow { background: #f9e2af; }
+.balloon.purple { background: #cba6f7; }
+
+@keyframes float {
+  0% { bottom: -14vh; }
+  100% { bottom: 110vh; }
+}
