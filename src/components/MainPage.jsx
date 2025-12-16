@@ -1,39 +1,79 @@
-  // Cute/funny birthday quotes with random positions
-  const quotes = [
-    {
-      text: "You're not getting older, you're leveling up! 🎮",
-      anim: 'bounce',
-      pos: { top: '20%', left: '7%' },
-    },
-    {
-      text: "Birthdays are nature’s way of telling us to eat more cake! 🍰",
-      anim: 'spin',
-      pos: { top: '22%', right: '8%' },
-    },
-    {
-      text: "Smile! It’s your day to be spoiled. 😸",
-      anim: 'wiggle',
-      pos: { bottom: '18%', left: '12%' },
-    },
-    {
-      text: "May your day be as sweet as you are! 🍭",
-      anim: 'pop',
-      pos: { bottom: '18%', right: '10%' },
-    },
-   
+  // Gallery images (from public/)
+  const gallerySections = [
+    [
+      '/WhatsApp Image 2025-12-14 at 19.15.30_8e0840a0.jpg',
+      '/WhatsApp Image 2025-12-14 at 19.15.33_44d49c95.jpg',
+      '/WhatsApp Image 2025-12-14 at 19.15.35_14794cd1.jpg',
+      '/WhatsApp Image 2025-12-14 at 19.15.36_6e68ed8f.jpg',
+      '/WhatsApp Image 2025-12-14 at 19.15.40_a3553cdb.jpg',
+    ],
+    [
+      '/WhatsApp Image 2025-12-14 at 19.15.41_9b593a36.jpg',
+      '/WhatsApp Image 2025-12-14 at 19.15.42_340e2f42.jpg',
+      '/WhatsApp Image 2025-12-14 at 19.15.49_585191e8.jpg',
+      '/WhatsApp Image 2025-12-14 at 19.15.50_6d23574b.jpg',
+      '/WhatsApp Image 2025-12-14 at 19.15.51_eed4c050.jpg',
+    ],
+    [
+      '/WhatsApp Image 2025-12-14 at 19.15.53_6c2a35e5.jpg',
+      '/WhatsApp Image 2025-12-14 at 19.15.53_7a5e8d6f.jpg',
+      '/WhatsApp Image 2025-12-14 at 19.15.53_e60e2e3a.jpg',
+      '/WhatsApp Image 2025-12-14 at 19.15.54_b7313692.jpg',
+    ],
+    [
+      '/WhatsApp Image 2025-12-14 at 19.17.56_0a37da3e.jpg',
+      '/WhatsApp Image 2025-12-14 at 19.18.09_d6436b1e.jpg',
+    ],
   ];
 
-  // Animation keyframes (add to a <style> tag below)
-  const quoteAnims = {
-    bounce: { animation: 'quote-bounce 1.2s infinite alternate' },
-    spin: { animation: 'quote-spin 2.5s linear infinite' },
-    wiggle: { animation: 'quote-wiggle 1.1s infinite alternate' },
-    pop: { animation: 'quote-pop 1.3s infinite alternate' },
-    fade: { animation: 'quote-fade 2.2s infinite alternate' },
-  };
+  // Collage positions for each photo in a section (randomized for demo)
+  const collageStyles = [
+    [
+      { top: '0%', left: '0%', zIndex: 2, rotate: '-6deg' },
+      { top: '10%', left: '18%', zIndex: 3, rotate: '8deg' },
+      { top: '30%', left: '8%', zIndex: 4, rotate: '-3deg' },
+      { top: '18%', left: '32%', zIndex: 5, rotate: '4deg' },
+      { top: '5%', left: '38%', zIndex: 1, rotate: '-10deg' },
+    ],
+    [
+      { top: '0%', left: '0%', zIndex: 2, rotate: '5deg' },
+      { top: '12%', left: '22%', zIndex: 3, rotate: '-7deg' },
+      { top: '28%', left: '10%', zIndex: 4, rotate: '6deg' },
+      { top: '20%', left: '36%', zIndex: 5, rotate: '-2deg' },
+      { top: '8%', left: '40%', zIndex: 1, rotate: '9deg' },
+    ],
+    [
+      { top: '0%', left: '0%', zIndex: 2, rotate: '-8deg' },
+      { top: '14%', left: '20%', zIndex: 3, rotate: '7deg' },
+      { top: '32%', left: '12%', zIndex: 4, rotate: '-4deg' },
+      { top: '22%', left: '34%', zIndex: 5, rotate: '5deg' },
+    ],
+    [
+      { top: '0%', left: '0%', zIndex: 2, rotate: '6deg' },
+      { top: '10%', left: '18%', zIndex: 3, rotate: '-8deg' },
+      { top: '30%', left: '8%', zIndex: 4, rotate: '3deg' },
+      { top: '18%', left: '32%', zIndex: 5, rotate: '-4deg' },
+    ],
+    [
+      { top: '0%', left: '0%', zIndex: 2, rotate: '-5deg' },
+      { top: '12%', left: '22%', zIndex: 3, rotate: '7deg' },
+      { top: '28%', left: '10%', zIndex: 4, rotate: '-6deg' },
+      { top: '20%', left: '36%', zIndex: 5, rotate: '2deg' },
+    ],
+  ];
+
+  // Quotes for each gallery section
+  const galleryQuotes = [
+    "You're not getting older, you're leveling up! 🎮",
+    "Birthdays are nature’s way of telling us to eat more cake! 🍰",
+    "Smile! It’s your day to be spoiled. 😸",
+    "May your day be as sweet as you are! 🍭",
+    "Wishing you a purr-fect year ahead! 🐾",
+  ];
 import { useState, useRef, useEffect, Suspense } from 'react';
 import { Canvas } from '@react-three/fiber';
 import { OrbitControls, useGLTF, Html, Stage } from '@react-three/drei';
+import Gallery from './Gallery';
 
 const MODEL_PATH = '/models/birthday%20cake.glb';
 
@@ -44,7 +84,8 @@ function CakeModel() {
 useGLTF.preload(MODEL_PATH);
 
 function MainPage({ onBack }) {
-    const [candlesLit, setCandlesLit] = useState(true);
+  const [candlesLit, setCandlesLit] = useState(true);
+  const [showGallery, setShowGallery] = useState(false);
     // Candle flame animation (simple CSS/JS, not Blender)
     const candleCount = 7;
     const CandleFlames = () => (
@@ -144,7 +185,11 @@ function MainPage({ onBack }) {
         <div className="w-full flex flex-col items-center mt-2" style={{ zIndex: 25, position: 'relative' }}>
           <button
             className="cute-btn mt-2"
-            onClick={() => setCandlesLit(false)}
+            onClick={() => {
+              setCandlesLit(false);
+              setShowGallery(false);
+              setTimeout(() => setShowGallery(true), 2000);
+            }}
             disabled={!candlesLit}
             style={{ opacity: candlesLit ? 1 : 0.5 }}
           >
@@ -159,25 +204,28 @@ function MainPage({ onBack }) {
           }
         `}</style>
 
-        {/* Animated birthday quotes floating around the page */}
-        {quotes.map((q, i) => (
+
+        {/* Gallery Popup Modal */}
+        {showGallery && (
           <div
-            key={i}
-            className="text-lg md:text-xl font-semibold text-pink-300 text-center select-none pointer-events-none"
-            style={{
-              position: 'fixed',
-              zIndex: 30,
-              maxWidth: '32vw',
-              ...q.pos,
-              ...quoteAnims[q.anim],
-              textShadow: '0 2px 8px #1e1e28',
-              fontWeight: 600,
-              userSelect: 'none',
-            }}
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/70"
+            onClick={() => { setShowGallery(false); setCandlesLit(true); }}
           >
-            {q.text}
+            <div
+              className="bg-[#181824] rounded-2xl shadow-2xl p-6 max-h-[90vh] overflow-y-auto w-full max-w-4xl relative"
+              onClick={e => e.stopPropagation()}
+            >
+              <button
+                className="absolute top-4 right-4 text-3xl text-pink-400 hover:text-pink-600 font-bold z-10"
+                onClick={() => { setShowGallery(false); setCandlesLit(true); }}
+                aria-label="Close Gallery"
+              >
+                &times;
+              </button>
+              <Gallery gallerySections={gallerySections} galleryQuotes={galleryQuotes} collageStyles={collageStyles} randomize />
+            </div>
           </div>
-        ))}
+        )}
 
         {/* Keyframes for quote animations */}
         <style>{`
